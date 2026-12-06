@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소리 탐험대 | 건이와 준이 태블릿 · V3.3</title>
+<meta name="theme-color" content="#a68cff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="소리 탐험대">
+<style>
+  :root{
+    --bg:#fffaf5;
+    --card:#ffffff;
+    --ink:#2d3559;
+    --muted:#6f7897;
+    --line:#e6e8f4;
+    --pink:#ff7fb0;
+    --yellow:#ffd95b;
+    --mint:#7de3c2;
+    --sky:#7fc7ff;
+    --purple:#a68cff;
+    --orange:#ffb266;
+    --green:#70d77d;
+    --danger:#ff8e8e;
+    --shadow:0 14px 30px rgba(72,76,120,.10);
+    --radius:24px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;background:radial-gradient(circle at top left,#fff9d9 0,#fff3fb 35%,#eff8ff 100%);color:var(--ink);line-height:1.55}
+  button,input,select{font:inherit}
+  button{cursor:pointer;border:0}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #ffca54;outline-offset:2px}
+  .app{max-width:1200px;margin:0 auto;padding:20px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:var(--shadow);display:grid;place-items:center;color:white;font-weight:900;font-size:30px}
+  .brand h1{margin:0;font-size:28px;line-height:1.15}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .top-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-weight:800;color:var(--ink)}
+  .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .sidebar{padding:18px;position:sticky;top:12px;height:fit-content}
+  .mascots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .mascot-btn{padding:10px;border-radius:18px;background:#fff8fb;border:2px solid transparent;text-align:center}
+  .mascot-btn.active{border-color:var(--pink);background:#fff0f7}
+  .mascot-face{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:32px;position:relative;overflow:hidden}
+  .face-1{background:linear-gradient(180deg,#ffdfa8,#ffc480)}
+  .face-2{background:linear-gradient(180deg,#e2fff2,#98efcf)}
+  .face-3{background:linear-gradient(180deg,#ebebff,#bfb8ff)}
+  .mascot-name{font-size:12px;font-weight:800}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+  .stat{padding:14px;border-radius:18px;color:#25304f}
+  .stat strong{display:block;font-size:26px;line-height:1.1}
+  .stat span{font-size:12px;font-weight:700}
+  .s1{background:#fff2b8}.s2{background:#ddfff0}.s3{background:#eaf3ff}.s4{background:#f2eaff}
+  .progress-wrap{margin:14px 0}
+  .progress-bar{height:12px;background:#eef0fa;border-radius:999px;overflow:hidden}
+  .progress-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky),var(--purple));width:0;transition:width .35s}
+  .nav{display:grid;gap:8px;margin-top:14px}
+  .nav button{padding:13px 14px;border-radius:16px;background:#f7f8fe;text-align:left;font-weight:800;color:#415076;border:1px solid transparent}
+  .nav button.active{background:linear-gradient(135deg,#ffe0ef,#e9e9ff);color:#273257;border-color:#f2d0e4}
+  .nav small{display:block;color:var(--muted);font-weight:600}
+  .content{padding:0;overflow:hidden}
+  .hero{padding:28px;background:linear-gradient(135deg,#ffeff7,#fff8d7 45%,#e8f5ff);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;border-bottom:1px solid var(--line)}
+  .hero h2{margin:0 0 10px;font-size:34px;line-height:1.15}
+  .hero p{margin:0;color:#56637d}
+  .hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .hero-badge{padding:8px 12px;border-radius:999px;font-size:12px;font-weight:900;background:white;border:1px solid var(--line)}
+  .hero-characters{display:flex;gap:10px;justify-content:flex-end;align-items:end;min-height:170px}
+  .bubble-char{width:108px;height:108px;border-radius:36px;position:relative;display:grid;place-items:center;font-size:52px;box-shadow:var(--shadow)}
+  .c1{background:linear-gradient(180deg,#ff8fb8,#ffcee1)} .c2{background:linear-gradient(180deg,#7be6c3,#d7fff1)} .c3{background:linear-gradient(180deg,#8ec8ff,#ddefff)}
+  .bubble-char::after{content:'';position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:36px;height:8px;background:#2f31554d;border-radius:999px;filter:blur(5px)}
+  .section{padding:24px}
+  .section h3{margin:0 0 8px;font-size:26px}
+  .desc{margin:0 0 16px;color:var(--muted)}
+  .week-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  select,input[type="text"]{padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn{padding:12px 16px;border-radius:16px;font-weight:900;color:#243150;background:linear-gradient(135deg,#ffe08f,#ffc7e2);box-shadow:var(--shadow)}
+  .btn.secondary{background:#f7f8fe}
+  .btn.mint{background:linear-gradient(135deg,#cffff1,#bde1ff)}
+  .btn.purple{background:linear-gradient(135deg,#e5dcff,#ffd9ef)}
+  .btn.orange{background:linear-gradient(135deg,#ffe0b4,#fff0a8)}
+  .btn.danger{background:linear-gradient(135deg,#ffd4d4,#ffe7e7)}
+  .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px}
+  .letter{padding:14px;border-radius:20px;background:#fff;border:2px solid #edf0ff;text-align:center;font-size:32px;font-weight:900;color:#2b3965}
+  .letter small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+  .letter.active{border-color:var(--pink);background:#fff4f9;transform:translateY(-1px)}
+  .focus-box{margin-top:16px;padding:18px;border-radius:22px;background:linear-gradient(180deg,#ffffff,#fffdf8);border:1px dashed #f0d893;text-align:center}
+  .big-word{font-size:66px;line-height:1.1;font-weight:950;letter-spacing:1px;margin:8px 0}
+  .big-sound{font-size:26px;color:#617293}
+  .chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .chip{padding:8px 12px;border-radius:999px;background:#f1f3ff;font-weight:800;color:#495885}
+  .tiles,.word-list,.story-cards,.badge-grid,.worksheet-grid,.dashboard-grid,.game-grid,.avatar-grid{display:grid;gap:12px}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));margin:16px 0}
+  .tile{padding:18px 10px;border-radius:18px;background:#fff;border:2px solid #e8ecff;text-align:center;font-size:34px;font-weight:900}
+  .tile.vowel{background:#fff6d6;border-color:#ffe18b;color:#ac6500}
+  .tile.active{outline:5px solid #ffe08a}
+  .word-list{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+  .word-card{padding:16px;border-radius:20px;background:#fafbff;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+  .word-card strong{font-size:30px}
+  .word-card span{color:var(--muted);font-size:14px}
+  .word-card.done{background:#effff4;border-color:#b1ecc1}
+  .quiz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+  .choice{padding:18px;border-radius:18px;background:#fff;border:2px solid #eceffd;font-size:30px;font-weight:900;color:#354062}
+  .choice.correct{background:#eaffef;border-color:#83d5a0}.choice.wrong{background:#fff0f0;border-color:#f3aaaa}
+  .feedback{min-height:38px;font-size:18px;font-weight:800;color:#465377}
+  .story-cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .story-card{padding:18px;border-radius:22px;background:linear-gradient(180deg,#ffffff,#fdf7ff);border:1px solid var(--line)}
+  .story-illus{height:120px;border-radius:18px;background:linear-gradient(135deg,#fff4a8,#ffcce2 55%,#d9edff);display:grid;place-items:center;font-size:54px;margin-bottom:12px}
+  .story-card h4{margin:0 0 8px;font-size:20px}
+  .story-card p{margin:0 0 10px;color:#4d5a79}
+  .story-line{padding:11px 12px;border-radius:14px;background:#fff;border:1px dashed #d6defe;margin-bottom:8px;font-weight:700}
+  .game-grid{grid-template-columns:1fr 1fr}
+  .game-box{padding:18px;border-radius:22px;background:#fafbff;border:1px solid var(--line)}
+  .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .memory-card{height:76px;border-radius:18px;background:linear-gradient(135deg,#e7f3ff,#fbe8ff);display:grid;place-items:center;font-weight:900;font-size:24px;color:#3b4773;border:2px solid transparent}
+  .memory-card.open,.memory-card.matched{background:#fff;border-color:#ffd97f}
+  .balloon-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .balloon{padding:16px 8px;border-radius:28px 28px 24px 24px;background:linear-gradient(180deg,#ffe085,#ff9ed0);text-align:center;font-size:26px;font-weight:900;color:#533443;position:relative}
+  .balloon::after{content:'';position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:2px;height:18px;background:#9297af}
+  .reward-board{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .sticker-book,.badge-grid,.avatar-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .sticker,.badge,.avatar-card{padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center}
+  .sticker .emoji,.badge .emoji,.avatar-card .emoji{font-size:40px;display:block;margin-bottom:8px}
+  .badge.locked,.avatar-card.locked,.sticker.locked{opacity:.45;filter:grayscale(1)}
+  .worksheet-grid{grid-template-columns:1fr 1fr}
+  .sheet-preview{padding:18px;border-radius:20px;background:#fffdf7;border:1px dashed #e7cf87}
+  .trace-line{font-size:28px;letter-spacing:5px;padding:8px 0;border-bottom:2px dotted #d9dfef}
+  .dashboard-grid{grid-template-columns:repeat(3,1fr)}
+  .dash-card{padding:18px;border-radius:22px;background:#f8f9ff;border:1px solid var(--line)}
+  .dash-card strong{display:block;font-size:32px;line-height:1.1}
+  .weeklist{display:grid;gap:10px;margin-top:16px}
+  .weekitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+  .weekitem small{color:var(--muted)}
+  .footer-note{margin-top:14px;padding:14px 16px;border-radius:18px;background:#f7f8fe;color:#55627e;font-size:13px}
+  .mini{font-size:12px;color:var(--muted)}
+  .hidden{display:none !important}
+  @media (max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:static}.hero{grid-template-columns:1fr}.hero-characters{justify-content:center}.game-grid,.reward-board,.worksheet-grid,.dashboard-grid{grid-template-columns:1fr}.quiz-grid{grid-template-columns:1fr}.topbar{flex-direction:column;align-items:flex-start}}
+  @media print {
+    body{background:white}
+    .topbar,.sidebar,.hero,.week-row .btn:not(.print-target),.nav{display:none !important}
+    .app,.layout,.content,.section{padding:0;margin:0;max-width:none}
+    .card{border:0;box-shadow:none}
+    .print-area{display:block !important}
+  }
+.profile-current{background:#f2eaff;color:#42316f;font-weight:900;border-radius:16px;padding:10px 12px;text-align:center;margin:10px 0}.mascot-btn{color:var(--ink)}.mascot-btn.active[data-mascot="bear"]{border-color:#43c5a1;background:#e3fff4}.mascot-name{font-size:18px}.profile-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.profile-card{border:2px solid #e6e8f4;border-radius:20px;padding:16px;background:#fff5fa}.profile-card.bear{background:#e9fff5}.profile-card.selected{border-color:#9b82ed}.profile-card h4{font-size:24px;margin:0 0 10px}.profile-card p{margin:6px 0}.profile-card .btn{margin-top:10px}.hero-characters .bubble-char{width:125px;height:125px}.hero-characters .bubble-char.active{outline:4px solid white}.hero-characters{align-items:center}.hero-characters small{position:absolute;bottom:-30px;font-size:18px;font-weight:900;color:var(--ink)}.hero-characters .bubble-char::after{display:none}@media(max-width:500px){.profile-overview{grid-template-columns:1fr}.hero-characters{min-height:150px}.hero-characters .bubble-char{width:92px;height:92px}}
+
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:48px;user-select:none}button:active:not(:disabled){filter:brightness(.96)}button:disabled{opacity:.65;cursor:default} .tablet-note{font-size:13px;color:#586784}.touch-board{border:2px solid #b8b5eb;border-radius:22px;overflow:hidden;position:relative;background:white;max-width:680px;margin:16px auto}.touch-board canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}.puzzle-slots,.puzzle-bank{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}.puzzle-slots button,.puzzle-bank button{min-width:64px;min-height:72px;font-size:34px;font-weight:900;border-radius:18px;color:#334064;border:2px solid #d6dafa;background:#f5f2ff}.puzzle-bank button{background:#fff1ae;border-color:#f3d67a}.puzzle-bank button:disabled{opacity:.15}.puzzle-slots button{border-style:dashed;background:#fff}.puzzle-slots button.filled{background:#d8fff1;border-style:solid}.nav button{min-height:58px}.mascot-btn{min-height:112px}.hero-characters button{border:0}.topbar{flex-wrap:wrap}.quick-switch{display:flex;gap:8px;flex-wrap:wrap}.quick-switch button[aria-pressed=true]{background:#e2f8ee;border:2px solid #58b58b}.touch-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.touch-actions button{min-height:52px}
+@media (pointer:coarse){.btn,.pill,select{min-height:52px}.letter{min-height:78px}.memory-card{height:86px}.balloon{min-height:72px}.choice{min-height:80px}.tile{min-height:72px}.nav button{font-size:16px}.hero h2{font-size:28px}.section{padding:20px}.app{padding:12px}}
+@media (min-width:760px) and (max-width:1100px) and (orientation:landscape){.layout{grid-template-columns:230px minmax(0,1fr)}.sidebar{padding:12px;position:static}.nav{gap:5px}.nav button{min-height:50px;padding:8px 10px}.hero{grid-template-columns:1fr auto;padding:20px}.hero-characters{min-height:120px}.hero-characters .bubble-char{width:82px;height:82px;font-size:40px}.section{padding:20px}.game-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:980px) and (orientation:portrait){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{padding:10px;font-size:14px}.nav small{display:none}.sidebar{padding:12px}.mascots{max-width:320px;margin:auto}.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stat{padding:10px}.hero{grid-template-columns:1fr auto}.hero-characters{min-height:100px}.hero-characters .bubble-char{width:72px;height:72px;font-size:34px}.hero-characters small{font-size:13px}.hero h2{font-size:24px}}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.stat strong{font-size:20px}.stat span{font-size:10px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.puzzle-slots button,.puzzle-bank button{min-width:46px;min-height:60px;font-size:28px}.puzzle-slots,.puzzle-bank{gap:6px}}
+@media print{.quick-switch,.touch-actions{display:none!important}}
+
+.sentence-audio{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;color:var(--ink);font-size:inherit;min-height:60px;touch-action:manipulation;cursor:pointer;transition:background .12s,border-color .12s}.sentence-audio .speaker{font-size:18px;flex-shrink:0}.sentence-audio.speaking,.sentence-audio:active{background:#e9f6ff;border:2px solid #80b8f5}.sentence-audio:focus-visible{outline:3px solid #a68cff;outline-offset:2px}.global-audio-note{margin:0 24px 12px;font-size:13px;color:var(--muted);min-height:1.5em}@media print{.global-audio-note{display:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">Aa</div>
+      <div>
+        <h1>소리 탐험대 키즈</h1>
+        <p>건이 · 준이 전용 태블릿 파닉스 놀이터</p>
+      </div>
+    </div>
+    <div class="top-actions"><div class="quick-switch"><button class="pill" id="quickRabbit">🐰 건이</button><button class="pill" id="quickBear">🐻 준이</button></div><button class="pill" id="fullscreenBtn">⛶ 전체 화면</button>
+      <button class="pill" id="goReward">⭐ 보상판</button>
+      <button class="pill" id="goParent">👨‍👩‍👧 부모 대시보드</button>
+      <button class="pill" id="resetAll">선택한 아이 기록 초기화</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar card">
+      <h3 style="margin:0 0 10px;font-size:22px">누가 공부할까요?</h3>
+      <div class="mascots" id="mascotPicker"></div><div class="profile-current" id="currentLearner" aria-live="polite"></div>
+      <div class="stat-grid">
+        <div class="stat s1"><strong id="starCount">0</strong><span>모은 별</span></div>
+        <div class="stat s2"><strong id="badgeCount">0</strong><span>배지</span></div>
+        <div class="stat s3"><strong id="doneWeeks">0</strong><span>완료 주차</span></div>
+        <div class="stat s4"><strong id="playCount">0</strong><span>학습 횟수</span></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="mini" id="progressLabel">전체 진도 0%</div>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+      </div>
+      <div class="nav" id="navBtns">
+        <button data-view="home">🏠 홈 <small>오늘의 목표와 캐릭터</small></button>
+        <button data-view="learn">🔤 배우기 <small>글자 소리와 단어 읽기</small></button>
+        <button data-view="blend">🧩 소리 합치기 <small>낱소리 연결 연습</small></button>
+        <button data-view="quiz">🎧 듣기 퀴즈 <small>듣고 맞는 단어 고르기</small></button>
+        <button data-view="writing">✍️ 따라 쓰기 <small>손가락과 펜으로 쓰기</small></button>
+        <button data-view="puzzle">🧩 철자 퍼즐 <small>글자를 터치해 단어 완성</small></button>
+        <button data-view="game">🎮 게임방 <small>메모리 게임과 풍선 게임</small></button>
+        <button data-view="story">📚 리딩북 <small>짧은 문장 읽기</small></button>
+        <button data-view="reward">🏆 보상판 <small>스티커와 배지 모으기</small></button>
+        <button data-view="worksheet">🖨️ 학습지 <small>출력용 워크시트</small></button>
+        <button data-view="parent">📈 부모 대시보드 <small>기록과 추천 활동</small></button>
+      </div>
+      <div class="footer-note">하루 15~20분, 반복해서 듣고 읽는 방식으로 설계했습니다. 아이가 피곤하면 분량을 줄여도 괜찮습니다.</div>
+    </aside>
+
+    <main class="content card">
+      <div class="hero">
+        <div>
+          <h2 id="heroTitle">반짝반짝 파닉스 모험을 시작해요!</h2>
+          <p id="heroText">오늘은 글자 소리를 듣고, 단어를 읽고, 게임으로 복습해요.</p>
+          <div class="hero-badges">
+            <div class="hero-badge" id="heroWeek">현재 1주차</div>
+            <div class="hero-badge">16주 기초 코스</div>
+            <div class="hero-badge">게임 · 리딩북 · 보상판 포함</div>
+          </div>
+        </div>
+        <div class="hero-characters">
+          <div class="bubble-char c1" id="heroRabbit">🐰<small>건이</small></div>
+          <div class="bubble-char c2" id="heroBear">🐻<small>준이</small></div>
+        </div>
+      </div>
+      <section class="section" id="view"></section><p class="global-audio-note" id="globalAudioNotice" aria-live="polite"></p>
+    </main>
+  </div>
+</div>
+
+<script>
+const sounds={
+  a:{ipa:'/æ/',example:'apple'},b:{ipa:'/b/',example:'bat'},c:{ipa:'/k/',example:'cat'},d:{ipa:'/d/',example:'dog'},e:{ipa:'/e/',example:'egg'},f:{ipa:'/f/',example:'fan'},g:{ipa:'/g/',example:'go'},h:{ipa:'/h/',example:'hat'},i:{ipa:'/ɪ/',example:'igloo'},j:{ipa:'/dʒ/',example:'jam'},k:{ipa:'/k/',example:'kite'},l:{ipa:'/l/',example:'leg'},m:{ipa:'/m/',example:'map'},n:{ipa:'/n/',example:'net'},o:{ipa:'/ɑ/',example:'octopus'},p:{ipa:'/p/',example:'pig'},qu:{ipa:'/kw/',example:'queen'},r:{ipa:'/r/',example:'red'},s:{ipa:'/s/',example:'sun'},t:{ipa:'/t/',example:'top'},u:{ipa:'/ʌ/',example:'umbrella'},v:{ipa:'/v/',example:'van'},w:{ipa:'/w/',example:'wet'},x:{ipa:'/ks/',example:'box'},y:{ipa:'/j/',example:'yellow'},z:{ipa:'/z/',example:'zip'}
+};
+
+const weeks=[
+ {title:'첫 소리 연결',sounds:['s','a','t','p'],words:[['sat','앉았다'],['tap','톡톡 치다'],['pat','가볍게 두드리다'],['at','~에']],story:['Sam sat.','Pat taps.','A cat sat.'],illus:'🐱'},
+ {title:'새 소리 4개',sounds:['i','n','m','d'],words:[['pin','핀'],['mat','매트'],['sit','앉다'],['map','지도'],['dip','담그다']],story:['Tim is in.','Dad is mad.','A pin is in a map.'],illus:'🗺️'},
+ {title:'c k e h',sounds:['c','k','e','h'],words:[['cat','고양이'],['hat','모자'],['pen','펜'],['hen','암탉'],['ten','열']],story:['A cat has a hat.','Ten hens hop.','Ken has a pen.'],illus:'🎩'},
+ {title:'r o b g',sounds:['r','o','b','g'],words:[['dog','개'],['bag','가방'],['red','빨간색'],['bat','박쥐'],['hot','뜨거운']],story:['A red dog hops.','Bob has a bag.','A bat is on a log.'],illus:'🐶'},
+ {title:'u f l j',sounds:['u','f','l','j'],words:[['sun','태양'],['fun','재미'],['leg','다리'],['jam','잼'],['cup','컵']],story:['I jump in fun mud.','A bug is on a cup.','Jam is fun.'],illus:'☀️'},
+ {title:'v w y z',sounds:['v','w','y','z'],words:[['van','승합차'],['wet','젖은'],['yes','네'],['zip','지퍼'],['vet','수의사']],story:['The van is wet.','Yet, we win!','Zip the bag.'],illus:'🚐'},
+ {title:'x와 qu',sounds:['x','qu'],words:[['box','상자'],['fox','여우'],['six','여섯'],['mix','섞다'],['quit','그만두다']],story:['A fox is in a box.','Six kids mix.','Quit!'],illus:'🦊'},
+ {title:'알파벳 소리 복습',sounds:['s','a','t','p','i','n','m','d','c','k','e','h','r','o','b','g','u','f','l','j','v','w','y','z','x','qu'],words:[['cat','고양이'],['dog','개'],['sun','태양'],['box','상자'],['van','승합차']],story:['A cat is in a box.','The sun is hot.','We go in a van.'],illus:'🌈'},
+ {title:'단모음 a',sounds:['a'],words:[['cat','고양이'],['bat','박쥐'],['hat','모자'],['map','지도'],['fan','선풍기']],story:['A cat sat on a mat.','Dan has a fan.','A bat is at a van.'],illus:'🪭'},
+ {title:'단모음 e',sounds:['e'],words:[['pen','펜'],['hen','암탉'],['bed','침대'],['wet','젖은'],['net','그물']],story:['Ben gets a pen.','The hen is wet.','The net is on the bed.'],illus:'🛏️'},
+ {title:'단모음 i',sounds:['i'],words:[['pig','돼지'],['big','큰'],['pin','핀'],['sit','앉다'],['zip','지퍼']],story:['A pig is big.','Sit in it.','Zip the bib.'],illus:'🐷'},
+ {title:'단모음 o',sounds:['o'],words:[['dog','개'],['log','통나무'],['hot','뜨거운'],['box','상자'],['top','꼭대기']],story:['The dog is on a log.','The pot is hot.','A fox is on top.'],illus:'🪵'},
+ {title:'단모음 u',sounds:['u'],words:[['sun','태양'],['cup','컵'],['run','달리다'],['bus','버스'],['gum','껌']],story:['Run to the bus.','The sun is up.','A bug is in a cup.'],illus:'🚌'},
+ {title:'모음 종합 복습',sounds:['a','e','i','o','u'],words:[['cat','고양이'],['pen','펜'],['pig','돼지'],['dog','개'],['sun','태양']],story:['A cat and a dog run.','The pig sits in the sun.','Ben has a pen.'],illus:'⭐'},
+ {title:'처음 보는 단어 읽기',sounds:['s','a','t','p','i','n','m','d'],words:[['sand','모래'],['mint','민트'],['spin','돌다'],['pant','헐떡거리다'],['stamp','도장']],story:['A stamp is in the sand.','Spin and sit.','Mint is in a pan.'],illus:'🏖️'},
+ {title:'기초 리딩 완성',sounds:['a','e','i','o','u','s','t','p','n','m','c','d'],words:[['cat','고양이'],['bed','침대'],['sun','태양'],['map','지도'],['dog','개']],story:['The cat is on the bed.','A dog is in the sun.','Sam has a map.'],illus:'🎉'}
+];
+
+const mascots=[
+ {id:'rabbit',name:'건이',emoji:'🐰',desc:'건이의 학습 공간'},
+ {id:'bear',name:'준이',emoji:'🐻',desc:'준이의 학습 공간'}
+];
+const badges=[
+ {id:'first-step',emoji:'🌟',name:'첫걸음',rule:s=>s.totalSessions>=1},
+ {id:'quiz-good',emoji:'🎧',name:'듣기왕',rule:s=>s.bestQuiz>=80},
+ {id:'story-reader',emoji:'📚',name:'리딩북 친구',rule:s=>s.storyReads>=3},
+ {id:'game-master',emoji:'🎮',name:'게임 달인',rule:s=>s.gamesWon>=2},
+ {id:'week-finish',emoji:'🏁',name:'주차 완주',rule:s=>s.completedWeeks>=1},
+ {id:'star-collector',emoji:'💎',name:'별 수집가',rule:s=>s.stars>=30}
+];
+
+const STORE='phonics-kids-family-v2';
+const LEGACY='phonics-kids-platform-v1';
+let storageOK=true;
+const readStore=k=>{try{return localStorage.getItem(k)}catch(e){storageOK=false;return null}};
+const writeStore=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){storageOK=false}};
+const baseState={
+  mascot:'rabbit',view:'home',week:0,wordIndex:0,letterIndex:0,blendIndex:0,
+  records:{},stars:0,totalSessions:0,bestQuiz:0,storyReads:0,gamesWon:0,
+  stickers:[],unlockedAvatars:['rabbit'],customName:'',activityLog:[]
+};
+function fresh(id){return {...structuredClone(baseState),mascot:id}}
+function load(id){try{const raw=readStore(STORE+':'+id);return raw?{...fresh(id),...JSON.parse(raw),mascot:id}:fresh(id)}catch(e){return fresh(id)}}
+let activeId=readStore(STORE+':active')==='bear'?'bear':'rabbit';
+let state=load(activeId);
+let quiz=null; let memoryGame=null; let balloonGame=null; let generation=0; let puzzle=null;
+function save(){writeStore(STORE+':'+activeId,JSON.stringify(state));writeStore(STORE+':active',activeId)}
+function cancelTransient(){stopPronunciation();generation++;quiz=null;memoryGame=null;balloonGame=null;puzzle=null;try{speechSynthesis.cancel()}catch(e){}}
+function switchLearner(id,view=null){if(!mascots.some(m=>m.id===id))return;if(id!==activeId){save();cancelTransient();activeId=id;state=load(id)}if(view)state.view=view;save();renderAll()}
+function changeWeek(i){cancelTransient();state.week=i;state.letterIndex=0;state.wordIndex=0;save()}
+function learnerState(id){return id===activeId?state:load(id)}
+function $(id){return document.getElementById(id)}
+function currentWeek(){return weeks[state.week]}
+function weekRecord(i=state.week){return state.records[i]??(state.records[i]={learned:[],blended:[],read:[],quizBest:0,completed:false,worksheetPrints:0})}
+function addLog(txt){state.activityLog.unshift({txt,time:new Date().toLocaleString('ko-KR')});state.activityLog=state.activityLog.slice(0,24)}
+
+let phonicsPlayer=null, voiceContext=null, voiceToken=0, pendingEnd=null;
+const decodedClips=new Map();
+function audioStatus(text){const el=$('audioNotice')||$('globalAudioNotice');if(el)el.textContent=text}
+function stopPronunciation(){voiceToken++;const done=pendingEnd,player=phonicsPlayer;pendingEnd=null;phonicsPlayer=null;if(done)done(false);if(player){try{player.stop?player.stop():player.pause()}catch(e){}}try{speechSynthesis.cancel()}catch(e){}}
+function unlockAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(C){voiceContext??=new C();if(voiceContext.state!=='running')voiceContext.resume().catch(()=>{});}}catch(e){}}
+function beginPronunciation(){stopPronunciation();unlockAudio();return voiceToken}
+function naturalVoice(){try{const voices=speechSynthesis.getVoices().filter(v=>/^en(?:-|_|$)/i.test(v.lang));const score=v=> (/^en[-_]US$/i.test(v.lang)?100:0)+(/natural|neural|enhanced|premium|siri|google|aria|jenny|guy|samantha|ava|allison|nicky/i.test(v.name)?140:0)+(/compact|espeak|festival|robot/i.test(v.name)?-40:0);return voices.sort((a,b)=>score(b)-score(a))[0]}catch(e){return null}}
+// Human-recorded UK phonemes from the Letter Sounds public project.
+// Audio is linked, not redistributed. Cache successfully fetched files when supported.
+const RECORDED_BASE='https://minormending.github.io/learn-letters/audio/';
+const RECORDING_CACHE='phonics-recorded-audio-v1';
+function recordedKeys(k){return k==='k'?['c']:k==='qu'?['c','w']:k==='x'?['c','s']:[k]}
+async function getRecording(k){
+ const url=RECORDED_BASE+encodeURIComponent(k)+'.mp3';
+ let cache=null;try{if('caches' in window){cache=await caches.open(RECORDING_CACHE);const hit=await cache.match(url);if(hit)return await hit.arrayBuffer()}}catch(e){}
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+ try{const r=await fetch(url,{signal:controller.signal,mode:'cors'});if(!r.ok)throw Error('audio unavailable');const data=await r.arrayBuffer();if(cache)try{await cache.put(url,new Response(data.slice(0),{headers:{'Content-Type':'audio/mpeg'}}))}catch(e){}return data}finally{clearTimeout(timer)}
+}
+async function recordedClip(k,token){
+ if(token!==voiceToken)return false;
+ try{if(voiceContext){let buf=decodedClips.get(k);if(!buf){buf=await voiceContext.decodeAudioData(await getRecording(k));decodedClips.set(k,buf)}if(token!==voiceToken)return false;if(voiceContext.state!=='running')await voiceContext.resume();if(token!==voiceToken)return false;
+ return await new Promise(resolve=>{const node=voiceContext.createBufferSource();node.buffer=buf;node.connect(voiceContext.destination);phonicsPlayer=node;let finished=false;const finish=ok=>{if(finished)return;finished=true;if(pendingEnd===finish)pendingEnd=null;if(phonicsPlayer===node)phonicsPlayer=null;resolve(ok)};pendingEnd=finish;node.onended=()=>finish(token===voiceToken);try{node.start()}catch(e){finish(false)}})}}catch(e){}
+ if(token!==voiceToken)return false;
+ // Direct HTML audio is a fallback for browsers that block cross-origin fetch.
+ return new Promise(resolve=>{const p=new Audio(RECORDED_BASE+encodeURIComponent(k)+'.mp3');phonicsPlayer=p;let finished=false;const timer=setTimeout(()=>{try{p.pause()}catch(e){}finish(false)},8000);const finish=ok=>{if(finished)return;finished=true;clearTimeout(timer);if(pendingEnd===finish)pendingEnd=null;if(phonicsPlayer===p)phonicsPlayer=null;resolve(ok)};pendingEnd=finish;p.onended=()=>finish(token===voiceToken);p.onerror=()=>finish(false);p.play().catch(()=>finish(false))});
+}
+async function clip(key,token){if(!key.startsWith('s:'))return false;for(const k of recordedKeys(key.slice(2))){if(!await recordedClip(k,token))return false}return token===voiceToken}
+// Begin downloading before the letter name finishes, while preserving playback order.
+function warmRecording(k){for(const p of recordedKeys(k))if(voiceContext&&!decodedClips.has(p))getRecording(p).then(b=>voiceContext.decodeAudioData(b)).then(b=>decodedClips.set(p,b)).catch(()=>{})}
+function speakNatural(text,token){return new Promise(resolve=>{if(token!==voiceToken||!text||!('speechSynthesis' in window)){resolve(false);return}let finished=false,timer;const finish=ok=>{if(finished)return;finished=true;clearTimeout(timer);if(pendingEnd===finish)pendingEnd=null;resolve(ok)};pendingEnd=finish;try{const u=new SpeechSynthesisUtterance(text);const v=naturalVoice();u.lang=v?.lang||'en-US';if(v)u.voice=v;u.rate=.82;u.pitch=1;u.onend=()=>finish(token===voiceToken);u.onerror=()=>finish(false);timer=setTimeout(()=>{finish(false);try{speechSynthesis.cancel()}catch(e){}},Math.max(5000,text.length*180));speechSynthesis.speak(u)}catch(e){finish(false)}})}
+async function naturalOrClip(text,key,token){return speakNatural(text,token)}
+function gap(ms,token){return new Promise(resolve=>setTimeout(()=>resolve(token===voiceToken),ms))}
+async function say(text){const token=beginPronunciation();if(!await naturalOrClip(text,'w:'+text,token)&&token===voiceToken)audioStatus('음성 재생이 어려워요. 기기의 영어 음성 설정을 확인해 주세요.')}
+async function saySound(k){const token=beginPronunciation();if(!await clip('s:'+k,token)&&token===voiceToken)audioStatus('녹음 음원을 재생할 수 없어요. 인터넷 연결을 확인하고 다시 눌러 주세요.')}
+async function sayNameAndSound(k){const token=beginPronunciation();warmRecording(k);audioStatus('글자 이름을 들어요!');const ok=await naturalOrClip(k==='qu'?'Q U':k.toUpperCase(),'n:'+k,token);if(token!==voiceToken)return;if(!ok){audioStatus('글자 이름 재생에 실패했어요. 다시 눌러 주세요.');return}if(!await gap(240,token))return;audioStatus('이제 파닉스 낱소리를 들어요!');const played=await clip('s:'+k,token);if(token===voiceToken)audioStatus(played?'잘했어요! 이름과 낱소리를 따라 말해 보세요.':'녹음 음원을 재생할 수 없어요. 인터넷 연결을 확인하고 다시 눌러 주세요.')}
+async function playBlend(word){const token=beginPronunciation();for(const [i,k] of chunkWord(word).entries()){if(token!==voiceToken)return;const tile=document.querySelector(`[data-part="${i}"]`);tile?.classList.add('active');const ok=await clip('s:'+k,token);tile?.classList.remove('active');if(!ok){if(token===voiceToken)audioStatus('녹음 음원을 재생할 수 없어요. 인터넷 연결을 확인해 주세요.');return}if(!await gap(100,token))return}await naturalOrClip(word,'w:'+word,token)}
+try{speechSynthesis.getVoices()}catch(e){}
+
+function chunkWord(word){return word.match(/qu|./g)||[]}
+function addStars(n,reason){state.stars+=n;addLog(`별 ${n}개 획득 · ${reason}`);save();updateSide()}
+function completeWeekCheck(){const r=weekRecord();const done = r.learned.length>=Math.min(currentWeek().sounds.length,2) && r.blended.length>=2 && r.read.length>=2 && r.quizBest>=60;
+  r.completed=done; return done;
+}
+function unlockedBadges(){return badges.filter(b=>b.rule(summary()))}
+function summary(profile=state){
+  const recs=Object.values(profile.records);return {
+    stars:profile.stars,totalSessions:profile.totalSessions,bestQuiz:profile.bestQuiz,storyReads:profile.storyReads,gamesWon:profile.gamesWon,
+    completedWeeks:recs.filter(r=>r.completed).length,activeWeeks:recs.length
+  }
+}
+function activeMascot(){return mascots.find(m=>m.id===state.mascot)||mascots[0]}
+function weekTitleLabel(){return `${state.week+1}주차 · ${currentWeek().title}`}
+
+function renderMascots(){
+  $('mascotPicker').innerHTML=mascots.map((m,i)=>`<button class="mascot-btn ${state.mascot===m.id?'active':''}" data-mascot="${m.id}" aria-pressed="${state.mascot===m.id}">
+    <div class="mascot-face face-${i+1}">${m.emoji}</div><div class="mascot-name">${m.name}</div><div class="mini">${state.mascot===m.id?'공부 중':'선택하기'}</div></button>`).join('');
+  document.querySelectorAll('[data-mascot]').forEach(btn=>btn.onclick=()=>{switchLearner(btn.dataset.mascot)})
+}
+function updateSide(){
+  const s=summary();$('starCount').textContent=state.stars;$('badgeCount').textContent=unlockedBadges().length;$('doneWeeks').textContent=s.completedWeeks;$('playCount').textContent=state.totalSessions;
+  const progress=Math.round((s.completedWeeks/weeks.length)*100);$('progressFill').style.width=progress+'%';$('progressLabel').textContent=`전체 진도 ${progress}%`;
+  $('quickRabbit').setAttribute('aria-pressed',String(activeId==='rabbit'));$('quickBear').setAttribute('aria-pressed',String(activeId==='bear'));$('heroWeek').textContent=activeMascot().name+' · '+weekTitleLabel();$('currentLearner').textContent=activeMascot().emoji+' '+activeMascot().name+'의 학습 공간'+(storageOK?'':' · 저장 불가');$('heroRabbit').classList.toggle('active',activeId==='rabbit');$('heroBear').classList.toggle('active',activeId==='bear');$('resetAll').textContent=activeMascot().name+' 기록 초기화';
+}
+function renderNav(){document.querySelectorAll('#navBtns button').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);b.onclick=()=>{stopPronunciation();if(b.dataset.view==='puzzle'&&state.view!=='puzzle')puzzle=null;state.view=b.dataset.view;save();renderView()}})}
+function heroForView(){
+  const mascot=activeMascot();
+  const map={
+    home:['반짝반짝 파닉스 모험을 시작해요!',`${mascot.name}, 오늘도 즐겁게 영어 공부를 시작해요!`],
+    learn:['글자 소리를 들어 볼까요?',`${currentWeek().title}에서 ${currentWeek().sounds.length}개의 소리를 배워요.`],
+    blend:['낱소리를 합쳐 단어를 읽어요!',`소리를 하나씩 듣고 이어 읽으면 단어가 보여요.`],
+    quiz:['귀를 쫑긋! 듣기 퀴즈 시간',`영어 소리를 듣고 맞는 단어를 골라 보세요.`],
+    writing:['손가락으로 영어를 써요!','글자 위를 따라 그려 보세요. S펜이나 애플펜슬도 사용할 수 있어요.'],
+    puzzle:['글자 조각을 맞춰요!','소리를 듣고 글자를 순서대로 눌러 단어를 완성해요.'],
+    game:['게임으로 복습해요!',`아이들이 좋아할 메모리 게임과 풍선 게임을 넣었습니다.`],
+    story:['짧은 영어 문장을 읽어요!',`그림과 함께 짧은 리딩북을 읽으며 자신감을 키워요.`],
+    reward:['별과 배지를 모아요!',`학습하면 스티커와 배지가 쌓이는 보상판입니다.`],
+    worksheet:['출력해서 손으로도 써요!',`학습지와 따라쓰기 라인을 인쇄할 수 있습니다.`],
+    parent:['부모님 대시보드',`진도와 약한 영역을 한눈에 확인하세요.`]
+  };
+  $('heroTitle').textContent=map[state.view][0];$('heroText').textContent=map[state.view][1];
+}
+
+function renderHome(){
+  const m=activeMascot();
+  const rec=weekRecord();
+  const words=currentWeek().words.slice(0,4).map(x=>x[0]).join(', ');
+  return `
+    <h3>오늘의 시작</h3>
+    <p class="desc">아이들이 부담 없이 시작할 수 있도록 오늘 해야 할 활동을 한눈에 보여줍니다.</p>
+    <div class="game-grid">
+      <div class="game-box">
+        <h4 style="margin:0 0 8px">${m.emoji} ${m.name}의 오늘 미션</h4>
+        <div class="story-line">1) 글자 소리 2개 듣기</div>
+        <div class="story-line">2) 단어 2개 읽기</div>
+        <div class="story-line">3) 퀴즈 1번 풀기</div>
+        <div class="chips"><span class="chip">현재 주차: ${weekTitleLabel()}</span><span class="chip">대표 단어: ${words}</span></div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="startLearn">배우기 시작</button>
+          <button class="btn mint" id="startGame">게임으로 가기</button>
+        </div>
+      </div>
+      <div class="game-box">
+        <h4 style="margin:0 0 8px">이번 주 짧은 리딩</h4>
+        ${currentWeek().story.map(line=>`<div class="story-line">${line}</div>`).join('')}
+        <div class="chips"><span class="chip">그림 힌트 ${currentWeek().illus}</span><span class="chip">총 별 ${state.stars}개</span></div>
+      </div>
+    </div>
+    <div class="footer-note">권장 흐름: 배우기 → 소리 합치기 → 퀴즈 → 게임 → 리딩북</div>
+  `;
+}
+
+function renderLearn(){
+  const week=currentWeek(); const soundKey=week.sounds[state.letterIndex%week.sounds.length]; const info=sounds[soundKey]||{ipa:'',example:''};
+  return `
+    <h3>글자 소리 배우기</h3>
+    <p class="desc">글자 이름보다 소리에 집중해 주세요. 아이가 따라 말하도록 유도하면 좋습니다.</p>
+    <div class="week-row">
+      <select id="weekSelect">${weeks.map((w,i)=>`<option value="${i}" ${i===state.week?'selected':''}>${i+1}주차 · ${w.title}</option>`).join('')}</select>
+      <button class="btn secondary" id="prevSound">이전 소리</button>
+      <button class="btn secondary" id="nextSound">다음 소리</button>
+    </div>
+    <div class="letters">${week.sounds.map((s,i)=>`<button class="letter ${i===state.letterIndex?'active':''}" data-letter="${i}">${s}<small>${sounds[s]?.ipa||''}</small></button>`).join('')}</div>
+    <div class="focus-box">
+      <div class="big-word">${soundKey.toUpperCase()} ${soundKey}</div>
+      <div class="big-sound">${info.ipa} · 예시 ${info.example}</div>
+      <div class="chips">
+        <button class="btn" id="listenSound">소리 듣기</button>
+        <button class="btn mint" id="listenExample">단어 듣기</button>
+        <button class="btn purple" id="markLearned">배웠어요 +별 1</button>
+      </div><p id="audioNotice" class="mini" aria-live="polite">소리 듣기: 글자 이름 → 파닉스 녹음 낱소리. 첫 재생에는 인터넷 연결이 필요할 수 있어요. 자음 끝에 모음을 덧붙이지 않아요. ${soundKey==='qu'?'q와 u가 함께 내는 소리를 배워요.':soundKey==='c'?'cat의 첫소리를 배워요. city처럼 다른 소리도 날 수 있어요.':soundKey==='g'?'go의 첫소리를 배워요. gem처럼 다른 소리도 날 수 있어요.':''}</p>
+    </div>
+  `;
+}
+
+function renderBlend(){
+  const words=currentWeek().words; const entry=words[state.wordIndex%words.length]; const word=entry[0], meaning=entry[1];
+  return `
+    <h3>소리 합치기</h3>
+    <p class="desc">글자를 하나씩 눌러 소리를 듣고, 전체 단어를 읽어 보세요.</p>
+    <div class="week-row">
+      <button class="btn secondary" id="prevWord">이전 단어</button>
+      <button class="btn secondary" id="nextWord">다음 단어</button>
+      <span class="chip">${state.wordIndex+1} / ${words.length}</span>
+    </div>
+    <div class="focus-box">
+      <div class="tiles">${chunkWord(word).map((part,i)=>`<button class="tile ${'aeiou'.includes(part)?'vowel':''}" data-part="${i}">${part}</button>`).join('')}</div>
+      <div class="big-word">${word}</div>
+      <div class="big-sound">뜻: ${meaning}</div>
+      <div class="chips">
+        <button class="btn" id="blendPlay">🔊 낱소리 → 단어 듣기</button>
+        <button class="btn mint" id="wholeWord">단어 듣기</button>
+        <button class="btn purple" id="markBlend">읽었어요 +별 2</button>
+      </div>
+    </div>
+    <div class="word-list">${words.map(([w,m],i)=>`<div class="word-card ${weekRecord().blended.includes(w)?'done':''}"><strong>${w}</strong><span>${m}</span><button class="btn secondary goThisWord" data-go="${i}">이 단어 보기</button></div>`).join('')}</div>
+  `;
+}
+
+function makeQuiz(){const pool=currentWeek().words.map(x=>x[0]); const chosen=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(5,pool.length)); return {i:0,score:0,selected:null,items:chosen.map(ans=>({answer:ans,options:[ans,...pool.filter(p=>p!==ans).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5)})),done:false}}
+function renderQuiz(){ if(!quiz) quiz=makeQuiz(); const item=quiz.items[quiz.i]; if(quiz.done){ return `
+    <h3>듣기 퀴즈 결과</h3>
+    <div class="focus-box"><div class="big-word" style="font-size:54px">${quiz.score} / ${quiz.items.length}</div>
+    <div class="big-sound">정답률 ${Math.round((quiz.score/quiz.items.length)*100)}%</div>
+    <div class="chips"><button class="btn" id="retryQuiz">다시 도전</button><button class="btn mint" id="goGameAfterQuiz">게임방 가기</button></div></div>
+    <div class="footer-note">80% 이상이면 듣기왕 배지에 가까워집니다.</div>` }
+  return `
+    <h3>듣고 맞는 단어 찾기</h3>
+    <p class="desc">영어 단어를 듣고 보기 중에서 정답을 골라 보세요.</p>
+    <div class="week-row"><span class="chip">문제 ${quiz.i+1} / ${quiz.items.length}</span><span class="chip">현재 점수 ${quiz.score}</span><button class="btn" id="playQuestion">문제 듣기</button></div>
+    <div class="quiz-grid">${item.options.map(opt=>`<button class="choice ${quiz.selected!==null?(opt===item.answer?'correct':opt===quiz.selected?'wrong':''):''}" data-choice="${opt}" ${quiz.selected!==null?'disabled':''}>${opt}</button>`).join('')}</div>
+    <div class="feedback">${quiz.selected===null?'정답을 골라 보세요.':quiz.selected===item.answer?'정답! 아주 잘했어요!':'아쉬워요. 정답은 '+item.answer+' 입니다.'}</div>
+    <div class="chips"><button class="btn secondary" id="nextQ" ${quiz.selected===null?'disabled':''}>${quiz.i===quiz.items.length-1?'결과 보기':'다음 문제'}</button></div>
+  `;
+}
+
+function newMemoryGame(){
+  const pairs=currentWeek().words.slice(0,4).map(([w])=>w); const cards=[...pairs,...pairs].sort(()=>Math.random()-.5).map((v,i)=>({id:i,val:v,open:false,matched:false}));
+  return {cards,first:null,lock:false,matched:0};
+}
+function renderGame(){ if(!memoryGame) memoryGame=newMemoryGame(); if(!balloonGame) balloonGame={target:currentWeek().words[Math.floor(Math.random()*currentWeek().words.length)][0],score:0,items:shuffle([currentWeek().words[0][0],currentWeek().words[1][0],currentWeek().words[2][0],currentWeek().words[3][0],currentWeek().words[4]?currentWeek().words[4][0]:currentWeek().words[0][0],currentWeek().words[Math.floor(Math.random()*currentWeek().words.length)][0]])};
+  return `
+    <h3>게임방</h3>
+    <p class="desc">학습 뒤에 게임으로 가볍게 복습하세요. 정답을 맞히면 별을 얻습니다.</p>
+    <div class="game-grid">
+      <div class="game-box">
+        <h4 style="margin:0 0 8px">🃏 메모리 매치</h4>
+        <div class="mini">같은 단어 카드 두 장을 찾아요.</div>
+        <div class="memory-grid">${memoryGame.cards.map(c=>`<button class="memory-card ${c.open||c.matched?'open':''} ${c.matched?'matched':''}" data-memory="${c.id}">${c.open||c.matched?c.val:'?'}</button>`).join('')}</div>
+        <div class="chips"><button class="btn secondary" id="resetMemory">새 게임</button></div>
+      </div>
+      <div class="game-box">
+        <h4 style="margin:0 0 8px">🎈 풍선 터뜨리기</h4>
+        <div class="story-line">목표 단어: <strong>${balloonGame.target}</strong></div>
+        <button class="btn mint" id="playBalloonWord">목표 단어 듣기</button>
+        <div class="balloon-wrap">${balloonGame.items.map((item,i)=>`<button class="balloon" data-balloon="${i}">${item}</button>`).join('')}</div>
+        <div class="mini" style="margin-top:12px">맞히면 별 2개를 얻습니다.</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderStory(){
+  return `
+    <h3>리딩북</h3>
+    <p class="desc">문장을 하나씩 눌러 듣고, 소리 내어 따라 읽어 보세요.</p>
+    <div class="story-cards">${weeks.slice(Math.max(0,state.week-1),Math.min(weeks.length,state.week+2)).map((w,idx)=>`<div class="story-card">
+      <div class="story-illus">${w.illus}</div><h4>${weeks.indexOf(w)+1}주차 · ${w.title}</h4>
+      <p>이번 주 파닉스로 읽을 수 있는 짧은 문장입니다.</p>
+      ${w.story.map((line,j)=>`<button type="button" class="story-line sentence-audio" data-story="${weeks.indexOf(w)}" data-sentence="${j}" aria-label="${escapeHTML(line)} 듣기"><span>${escapeHTML(line)}</span><span aria-hidden="true" class="speaker">🔊</span></button>`).join('')}
+      <div class="chips"><button class="btn" data-storyread="${weeks.indexOf(w)}">읽었어요 +별 2</button></div>
+    </div>`).join('')}</div>
+  `;
+}
+
+function renderReward(){
+  const unlocked = unlockedBadges().map(b=>b.id);
+  const stickers=[
+    {id:'s1',emoji:'🌈',name:'무지개'},{id:'s2',emoji:'🦄',name:'유니콘'},{id:'s3',emoji:'🚀',name:'로켓'},{id:'s4',emoji:'🍓',name:'딸기'},{id:'s5',emoji:'🎨',name:'팔레트'},{id:'s6',emoji:'🎁',name:'선물'}
+  ];
+  return `
+    <h3>보상판</h3>
+    <p class="desc">별을 모으면 배지가 열리고, 아이가 좋아할 스티커를 확인할 수 있습니다.</p>
+    <div class="reward-board">
+      <div class="game-box">
+        <h4 style="margin-top:0">✨ 배지 보드</h4>
+        <div class="badge-grid">${badges.map(b=>`<div class="badge ${unlocked.includes(b.id)?'':'locked'}"><span class="emoji">${b.emoji}</span><strong>${b.name}</strong><div class="mini">${unlocked.includes(b.id)?'획득 완료':'조건 달성 시 열림'}</div></div>`).join('')}</div>
+      </div>
+      <div class="game-box">
+        <h4 style="margin-top:0">🎁 스티커북</h4>
+        <div class="avatar-grid">${stickers.map((s,idx)=>`<div class="sticker ${state.stars >= (idx+1)*6 ? '' : 'locked'}"><span class="emoji">${s.emoji}</span><strong>${s.name}</strong><div class="mini">${(idx+1)*6}별 필요</div></div>`).join('')}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderWorksheet(){
+  const week=currentWeek();
+  return `
+    <h3>출력용 학습지</h3>
+    <p class="desc">화면 학습 후 종이에 따라 쓰고 색칠할 수 있도록 간단한 워크시트를 넣었습니다.</p>
+    <div class="week-row"><button class="btn print-target" id="printSheet">현재 학습지 인쇄</button><button class="btn secondary" id="markPrint">인쇄했어요</button></div>
+    <div class="worksheet-grid print-area">
+      <div class="sheet-preview">
+        <h4 style="margin-top:0">${weekTitleLabel()} · 소리 따라쓰기</h4>
+        ${week.sounds.map(s=>`<div class="trace-line">${s.toUpperCase()} ${s.toLowerCase()} &nbsp;&nbsp; ${s.toUpperCase()} ${s.toLowerCase()} &nbsp;&nbsp; ${s.toUpperCase()} ${s.toLowerCase()}</div>`).join('')}
+      </div>
+      <div class="sheet-preview">
+        <h4 style="margin-top:0">단어 읽기와 따라쓰기</h4>
+        ${week.words.slice(0,5).map(([w,m])=>`<div class="trace-line">${w} &nbsp;&nbsp; ________ &nbsp; (${m})</div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function weakArea(){
+  const recs=Object.entries(state.records).filter(([i,r])=>r.quizAttempts>0||r.quizBest>0); if(!recs.length) return '아직 기록이 충분하지 않습니다. 먼저 1~2주차부터 시작해 주세요.';
+  let weak='퀴즈'; let min=999;
+  recs.forEach(([i,r])=>{const val=r.quizBest||0;if(val<min){min=val;weak=`${Number(i)+1}주차 듣기 퀴즈`}});
+  return min===999?'아직 기록이 충분하지 않습니다.':`${weak}가 상대적으로 약합니다.`;
+}
+function renderParent(){
+  const s=summary();
+  return `
+    <h3>두 아이의 학습 현황</h3>
+    <p class="desc">건이와 준이의 기록은 각각 저장됩니다. 아이를 선택하면 상세 기록을 볼 수 있어요.</p>
+    <div class="profile-overview">${mascots.map(m=>{const p=learnerState(m.id),v=summary(p);return `<div class="profile-card ${m.id} ${m.id===activeId?'selected':''}"><h4>${m.emoji} ${m.name}</h4><p>현재 ${p.week+1}주차 · 완료 ${v.completedWeeks}/16주</p><div class="progress-bar"><span style="width:${v.completedWeeks/weeks.length*100}%"></span></div><p>⭐ 별 ${v.stars}개 · 배지 ${badges.filter(b=>b.rule(v)).length}개</p><p>학습 시작 ${v.totalSessions}회 · 최고점 ${Object.values(p.records).some(r=>r.quizAttempts||r.quizBest)?v.bestQuiz+'%':'미응시'}</p><button class="btn secondary" data-profile-detail="${m.id}">${m.name} 상세 기록</button></div>`}).join('')}</div>
+    <h3>${activeMascot().emoji} ${activeMascot().name}의 상세 기록</h3>
+    <div class="dashboard-grid">
+      <div class="dash-card"><strong>${s.completedWeeks}</strong>완료 주차</div>
+      <div class="dash-card"><strong>${state.bestQuiz}%</strong>최고 퀴즈 점수</div>
+      <div class="dash-card"><strong>${state.storyReads}</strong>리딩북 읽기 횟수</div>
+    </div>
+    <div class="game-grid" style="margin-top:16px">
+      <div class="game-box"><h4 style="margin-top:0">추천 복습</h4><div class="story-line">${weakArea()}</div><div class="story-line">권장: 같은 주차의 배우기 → 퀴즈를 다시 반복</div></div>
+      <div class="game-box"><h4 style="margin-top:0">최근 활동</h4>${(state.activityLog.slice(0,6).map(item=>`<div class="story-line">${escapeHTML(item.time)}<br>${escapeHTML(item.txt)}</div>`).join('')||'<div class="story-line">활동 기록이 아직 없습니다.</div>')}</div>
+    </div>
+    <div class="weeklist">${weeks.map((w,i)=>{const r=state.records[i]||{};return `<div class="weekitem"><div><strong>${i+1}주차 · ${w.title}</strong><br><small>배운 소리 ${r.learned?.length||0}개 · 읽은 단어 ${r.read?.length||0}개 · 퀴즈 최고 ${r.quizBest||0}% · 따라쓰기 ${r.writing?.length||0}개 · 철자 퍼즐 ${r.puzzles?.length||0}개</small></div><button class="btn secondary jumpWeek" data-week="${i}">이 주차 열기</button></div>`}).join('')}</div>
+    <div class="footer-note">음성 안내: 글자 이름·단어·문장은 기기의 자연스러운 영어 합성 음성을 사용합니다. 낱소리는 <a href="https://github.com/minormending/learn-letters#readme" target="_blank" rel="noopener noreferrer">Letter Sounds 공개 프로젝트</a>에서 실제 녹음으로 소개한 영국식 MP3에 연결합니다. 외부 음원에 접속하지 못하면 로봇 음성으로 대체하지 않습니다. 최초 재생 시 인터넷이 필요하며 음원 제공 상태에 따라 재생이 제한될 수 있습니다.</div><div class="footer-note">${storageOK?'학습 기록은 이 브라우저에만 저장됩니다. 다른 기기와 자동 동기화되지는 않습니다.':'저장 기능을 사용할 수 없습니다. 창을 닫으면 기록이 사라질 수 있습니다.'}<br>기존 단일 사용자 버전 기록은 자동으로 어느 아이에게도 배정하지 않습니다.</div>
+    <div class="chips"><button class="btn mint" id="exportRecords">두 아이 기록 백업 (JSON)</button><button class="btn secondary" id="importRecords">백업 복원</button><input type="file" id="backupInput" accept=".json,application/json" hidden></div>
+    ${readStore(LEGACY)?'<div class="footer-note">이전 버전 기록을 발견했습니다. 해당 아이를 선택한 뒤 가져오세요. <button class="btn secondary" id="legacyImport">선택한 아이에게 이전 기록 가져오기</button></div>':''}
+  `;
+}
+
+function renderView(){
+  stopPronunciation();if($('globalAudioNotice'))$('globalAudioNotice').textContent='';
+  if(!['home','learn','blend','quiz','game','story','reward','worksheet','parent','writing','puzzle'].includes(state.view))state.view='home';heroForView();renderNav();updateSide();
+  const view=$('view');
+  const html = ({home:renderHome,learn:renderLearn,blend:renderBlend,quiz:renderQuiz,game:renderGame,story:renderStory,reward:renderReward,worksheet:renderWorksheet,parent:renderParent,writing:renderWriting,puzzle:renderPuzzle})[state.view]();
+  view.innerHTML=html; bindView();
+}
+
+function bindView(){
+  if(state.view==='writing')bindWriting();
+  if(state.view==='puzzle')bindPuzzle();
+  if(state.view==='home'){
+    $('startLearn').onclick=()=>{state.view='learn'; state.totalSessions++; addLog('학습 시작'); save(); renderView()};
+    $('startGame').onclick=()=>{state.view='game'; save(); renderView()};
+  }
+  if(state.view==='learn'){
+    $('weekSelect').onchange=e=>{changeWeek(Number(e.target.value));renderAll()};
+    document.querySelectorAll('[data-letter]').forEach(btn=>btn.onclick=()=>{state.letterIndex=Number(btn.dataset.letter); save(); renderView();sayNameAndSound(currentWeek().sounds[state.letterIndex])});
+    $('prevSound').onclick=()=>{stopPronunciation();state.letterIndex=(state.letterIndex-1+currentWeek().sounds.length)%currentWeek().sounds.length;save();renderView()};
+    $('nextSound').onclick=()=>{stopPronunciation();state.letterIndex=(state.letterIndex+1)%currentWeek().sounds.length;save();renderView()};
+    $('listenSound').onclick=()=>sayNameAndSound(currentWeek().sounds[state.letterIndex]);
+    $('listenExample').onclick=()=>say(sounds[currentWeek().sounds[state.letterIndex]]?.example||'');
+    $('markLearned').onclick=()=>{const key=currentWeek().sounds[state.letterIndex];const r=weekRecord();if(!r.learned.includes(key)){r.learned.push(key);addStars(1,`${key} 소리 학습`)}completeWeekCheck();save();renderAll()};
+  }
+  if(state.view==='blend'){
+    const words=currentWeek().words;
+    document.querySelectorAll('[data-part]').forEach(btn=>btn.onclick=()=>{const part=chunkWord(words[state.wordIndex][0])[Number(btn.dataset.part)];saySound(part)});
+    document.querySelectorAll('.goThisWord').forEach(btn=>btn.onclick=()=>{state.wordIndex=Number(btn.dataset.go);save();renderView()});
+    $('prevWord').onclick=()=>{stopPronunciation();state.wordIndex=(state.wordIndex-1+words.length)%words.length;save();renderView()};
+    $('nextWord').onclick=()=>{stopPronunciation();state.wordIndex=(state.wordIndex+1)%words.length;save();renderView()};
+    $('wholeWord').onclick=()=>say(words[state.wordIndex][0]);
+    $('blendPlay').onclick=()=>playBlend(words[state.wordIndex][0]);
+    $('markBlend').onclick=()=>{const key=words[state.wordIndex][0];const r=weekRecord();if(!r.blended.includes(key)){r.blended.push(key);r.read.push(key);addStars(2,`${key} 읽기 성공`)}completeWeekCheck();save();renderAll()};
+  }
+  if(state.view==='quiz'){
+    if(!quiz.done){ $('playQuestion').onclick=()=>say(quiz.items[quiz.i].answer); document.querySelectorAll('[data-choice]').forEach(btn=>btn.onclick=()=>{if(quiz.selected!==null) return; quiz.selected=btn.dataset.choice; if(quiz.selected===quiz.items[quiz.i].answer) quiz.score++; renderView()}); $('nextQ').onclick=()=>{if(quiz.selected===null) return; if(quiz.i===quiz.items.length-1){quiz.done=true; const pct=Math.round((quiz.score/quiz.items.length)*100); const r=weekRecord(); r.quizAttempts=(r.quizAttempts||0)+1; r.quizBest=Math.max(r.quizBest||0,pct); state.bestQuiz=Math.max(state.bestQuiz||0,pct); if(pct>=60) addStars(4,'듣기 퀴즈 완료'); completeWeekCheck(); save(); renderAll()} else {quiz.i++; quiz.selected=null; renderView()}} }
+    else { $('retryQuiz').onclick=()=>{quiz=makeQuiz(); renderView()}; $('goGameAfterQuiz').onclick=()=>{state.view='game'; save(); renderView()}; }
+  }
+  if(state.view==='game'){
+    document.querySelectorAll('[data-memory]').forEach(btn=>btn.onclick=()=>memoryClick(Number(btn.dataset.memory)));
+    $('resetMemory').onclick=()=>{memoryGame=newMemoryGame(); renderView()};
+    $('playBalloonWord').onclick=()=>say(balloonGame.target);
+    document.querySelectorAll('[data-balloon]').forEach(btn=>btn.onclick=()=>balloonClick(Number(btn.dataset.balloon)));
+  }
+  if(state.view==='story'){
+    document.querySelectorAll('.sentence-audio').forEach(btn=>btn.onclick=async()=>{const line=weeks[Number(btn.dataset.story)].story[Number(btn.dataset.sentence)];document.querySelectorAll('.sentence-audio').forEach(b=>b.classList.remove('speaking'));btn.classList.add('speaking');const token=beginPronunciation();audioStatus('문장을 듣고 따라 읽어요!');const ok=await speakNatural(line,token);if(token===voiceToken){btn.classList.remove('speaking');audioStatus(ok?'다른 문장도 눌러 보세요!':'영어 음성을 재생하지 못했어요. 기기의 영어 음성 설정을 확인해 주세요.')}});
+    document.querySelectorAll('[data-storyread]').forEach(btn=>btn.onclick=()=>{state.storyReads++; addStars(2,'리딩북 읽기'); save(); renderAll()});
+  }
+  if(state.view==='worksheet'){
+    $('printSheet').onclick=()=>window.print();
+    $('markPrint').onclick=()=>{weekRecord().worksheetPrints=(weekRecord().worksheetPrints||0)+1; addStars(1,'학습지 활용'); save(); renderAll()};
+  }
+  if(state.view==='parent'){
+    document.querySelectorAll('[data-profile-detail]').forEach(btn=>btn.onclick=()=>switchLearner(btn.dataset.profileDetail,'parent'));
+    $('exportRecords').onclick=()=>{const data={format:STORE,profiles:Object.fromEntries(mascots.map(m=>[m.id,learnerState(m.id)]))};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='phonics-family-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+    $('importRecords').onclick=()=>$('backupInput').click();
+    $('backupInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!==STORE||!mascots.every(m=>validProfile(d.profiles?.[m.id])))throw Error('invalid');if(!confirm('백업에 있는 두 아이의 기록으로 현재 기록을 덮어쓸까요?'))return;cancelTransient();for(const m of mascots)writeStore(STORE+':'+m.id,JSON.stringify({...fresh(m.id),...d.profiles[m.id],mascot:m.id}));state=load(activeId);state.view='parent';save();renderAll()}catch(err){alert('올바른 소리 탐험대 백업 파일이 아닙니다.')}};
+    if($('legacyImport'))$('legacyImport').onclick=()=>{try{const d=JSON.parse(readStore(LEGACY));if(!validProfile(d))throw Error('invalid');if(!confirm(activeMascot().name+'의 현재 기록을 이전 버전 기록으로 덮어쓸까요?'))return;cancelTransient();state={...fresh(activeId),...d,mascot:activeId,view:'parent'};save();renderAll()}catch(e){alert('이전 기록을 가져올 수 없습니다.')}};
+    document.querySelectorAll('.jumpWeek').forEach(btn=>btn.onclick=()=>{changeWeek(Number(btn.dataset.week)); state.view='learn'; save(); renderAll()});
+  }
+}
+
+function renderWriting(){
+ const w=currentWeek(),letter=w.sounds[state.letterIndex];
+ return `<h3>따라 쓰기 놀이터</h3><p class="desc">${activeMascot().name}, 회색 글자를 따라 손가락이나 펜으로 써 보세요!</p><div class="week-row"><button class="btn secondary" id="tracePrev">← 이전 글자</button><span class="chip">${weekTitleLabel()} · ${state.letterIndex+1}/${w.sounds.length}</span><button class="btn secondary" id="traceNext">다음 글자 →</button></div><div class="touch-board"><canvas id="traceCanvas" width="840" height="420" aria-label="${letter} 따라 쓰기 연습판"></canvas></div><div class="touch-actions"><button class="btn secondary" id="traceCase">대문자 / 소문자 바꾸기</button><button class="btn mint" id="traceClear">지우기</button><button class="btn purple" id="traceDone">다 썼어요! ⭐</button></div><p id="traceFeedback" class="tablet-note" aria-live="polite" style="text-align:center">자동 글씨 채점은 하지 않아요. 부모님과 함께 확인해요.</p>`;
+}
+function bindWriting(){
+ const canvas=$('traceCanvas'),ctx=canvas.getContext('2d'),letter=currentWeek().sounds[state.letterIndex];let upper=false,drawing=false,ink=false,pointer=null;
+ function clear(){ctx.clearRect(0,0,840,420);ctx.fillStyle='#fff';ctx.fillRect(0,0,840,420);ctx.setLineDash([8,10]);ctx.strokeStyle='#d7dcef';ctx.lineWidth=2;for(const y of [70,210,350]){ctx.beginPath();ctx.moveTo(24,y);ctx.lineTo(816,y);ctx.stroke()}ctx.setLineDash([]);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#e1e2ef';ctx.font='bold '+(letter.length>1?220:290)+'px Arial';ctx.fillText(upper?letter.toUpperCase():letter,420,220);ink=false;}
+ function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*840/r.width,(e.clientY-r.top)*420/r.height]}
+ canvas.addEventListener('pointerdown',e=>{if(pointer!==null)return;e.preventDefault();pointer=e.pointerId;canvas.setPointerCapture(pointer);drawing=true;const [x,y]=point(e);ctx.lineWidth=16;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#8366e8';ctx.fillStyle='#8366e8';ctx.beginPath();ctx.arc(x,y,8,0,2*Math.PI);ctx.fill();ctx.beginPath();ctx.moveTo(x,y);});
+ canvas.addEventListener('pointermove',e=>{if(!drawing||pointer!==e.pointerId)return;e.preventDefault();const [x,y]=point(e);ctx.lineTo(x,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y);ink=true});
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(pointer===e.pointerId){drawing=false;pointer=null}});
+ $('traceClear').onclick=clear;$('traceCase').onclick=()=>{upper=!upper;clear()};
+ $('tracePrev').onclick=()=>{state.letterIndex=(state.letterIndex-1+currentWeek().sounds.length)%currentWeek().sounds.length;save();renderView()};$('traceNext').onclick=()=>{state.letterIndex=(state.letterIndex+1)%currentWeek().sounds.length;save();renderView()};
+ $('traceDone').onclick=()=>{if(!ink){$('traceFeedback').textContent='먼저 글자를 따라 그려 보세요!';return}const r=weekRecord();r.writing??=[];const key=upper?letter.toUpperCase():letter;if(!r.writing.includes(key)){r.writing.push(key);addStars(1,'따라 쓰기 '+key)}save();$('traceFeedback').textContent='잘했어요! 기록을 저장했어요. 다음 글자에 도전해요.'};clear();
+}
+function newPuzzle(){const [word,meaning]=currentWeek().words[state.wordIndex];return {word,meaning,bank:shuffle(chunkWord(word).map((value,id)=>({value,id}))),selected:[],done:false,feedback:'글자 조각을 순서대로 눌러 보세요.'}}
+function renderPuzzle(){if(!puzzle)puzzle=newPuzzle();return `<h3>철자 퍼즐</h3><p class="desc">영어 단어를 듣고 글자 조각을 터치해서 빈칸을 채워요. 채운 글자는 다시 누르면 마지막 글자부터 지울 수 있어요.</p><div class="focus-box"><span class="chip">뜻: ${puzzle.meaning}</span><div class="touch-actions" style="margin-top:12px"><button class="btn mint" id="puzzleSpeak">🔊 단어 듣기</button></div><div class="puzzle-slots">${chunkWord(puzzle.word).map((_,i)=>`<button data-slot="${i}" class="${puzzle.selected[i]!=null?'filled':''}" ${puzzle.done?'disabled':''}>${puzzle.selected[i]!=null?puzzle.bank.find(b=>b.id===puzzle.selected[i]).value:'_'}</button>`).join('')}</div><div class="puzzle-bank">${puzzle.bank.map(b=>`<button data-piece="${b.id}" ${puzzle.selected.includes(b.id)||puzzle.done?'disabled':''}>${b.value}</button>`).join('')}</div><p class="feedback" aria-live="polite">${puzzle.feedback}</p><div class="touch-actions"><button class="btn secondary" id="puzzleReset">다시 맞추기</button><button class="btn" id="puzzleNext">다음 단어 →</button></div></div>`}
+function bindPuzzle(){const g=puzzle;$('puzzleSpeak').onclick=()=>say(g.word);document.querySelectorAll('[data-piece]').forEach(b=>b.onclick=()=>{if(g.done||g.selected.length>=g.bank.length)return;g.selected.push(+b.dataset.piece);if(g.selected.length===g.bank.length){const guess=g.selected.map(id=>g.bank.find(x=>x.id===id).value).join('');if(guess===g.word){g.done=true;g.feedback='정답! 멋져요!';const r=weekRecord();r.puzzles??=[];if(!r.puzzles.includes(g.word)){r.puzzles.push(g.word);addStars(2,'철자 퍼즐 '+g.word)}save();say(g.word)}else g.feedback='다시 들어 보고 글자 순서를 바꿔 보세요.'}renderView()});document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{if(!g.done&&g.selected.length){g.selected.pop();g.feedback='다시 맞춰 보세요.';renderView()}});$('puzzleReset').onclick=()=>{puzzle=newPuzzle();renderView()};$('puzzleNext').onclick=()=>{state.wordIndex=(state.wordIndex+1)%currentWeek().words.length;puzzle=newPuzzle();save();renderView()}}
+function validProfile(p){return !!p&&Number.isInteger(p.week)&&p.week>=0&&p.week<weeks.length&&Number.isInteger(p.letterIndex)&&p.letterIndex>=0&&p.letterIndex<weeks[p.week].sounds.length&&Number.isInteger(p.wordIndex)&&p.wordIndex>=0&&p.wordIndex<weeks[p.week].words.length&&p.records&&typeof p.records==='object'&&Object.values(p.records).every(r=>r&&['learned','blended','read'].every(k=>Array.isArray(r[k])))&&Array.isArray(p.activityLog)&&p.activityLog.every(a=>a&&typeof a.txt==='string'&&typeof a.time==='string')&&['stars','totalSessions','bestQuiz','storyReads','gamesWon'].every(k=>Number.isFinite(p[k])&&p[k]>=0)}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function memoryClick(id){
+  const g=memoryGame;if(g.lock) return; const card=g.cards.find(c=>c.id===id); if(card.open||card.matched) return; card.open=true;
+  if(g.first===null){g.first=id; renderView(); return}
+  const first=g.cards.find(c=>c.id===g.first); g.lock=true;
+  if(first.val===card.val){setTimeout(()=>{if(g!==memoryGame)return;first.matched=true; card.matched=true; first.open=false; card.open=false; g.first=null; g.lock=false; g.matched++; if(g.matched===4){state.gamesWon++; addStars(4,'메모리 게임 완료')} save(); renderAll()},450)}
+  else {setTimeout(()=>{if(g!==memoryGame)return;first.open=false; card.open=false; g.first=null; g.lock=false; renderView()},700)}
+  renderView();
+}
+function balloonClick(i){
+  if(balloonGame.items[i]===balloonGame.target){state.gamesWon++; addStars(2,'풍선 게임 정답'); alert('정답! 별 2개를 얻었어요!'); balloonGame={target:currentWeek().words[Math.floor(Math.random()*currentWeek().words.length)][0],score:0,items:shuffle(currentWeek().words.map(x=>x[0]).slice(0,6))};}
+  else alert('아쉬워요! 다시 들어 보고 골라 보세요.');
+  save(); renderAll();
+}
+
+function renderAll(){renderMascots(); renderView();}
+$('quickRabbit').onclick=()=>switchLearner('rabbit');$('quickBear').onclick=()=>switchLearner('bear');$('fullscreenBtn').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else alert('아이패드에서는 Safari 공유 메뉴에서 홈 화면에 추가하면 앱 형태로 실행할 수 있어요.')}catch(e){alert('현재 브라우저에서는 전체 화면 전환을 지원하지 않습니다.')}};
+$('goReward').onclick=()=>{state.view='reward'; save(); renderView()};
+$('goParent').onclick=()=>{state.view='parent'; save(); renderView()};
+$('resetAll').onclick=()=>{if(confirm(activeMascot().name+'의 기록만 초기화할까요? 다른 아이의 기록은 유지됩니다.')){cancelTransient();state=fresh(activeId);save();renderAll()}};
+save(); renderAll();
+</script>
+<script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body>
+</html>
